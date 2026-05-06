@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Owner Panel</title>
+<style>
+body { font-family: Arial; padding:20px; }
+input { padding:8px; margin:5px; }
+button { padding:8px; background:red; color:white; border:none; }
+</style>
+</head>
+
+<body>
+
+<h2>Owner Menu Control</h2>
+
+<input id="name" placeholder="Item Name">
+<input id="price" placeholder="Price">
+<button onclick="addItem()">Add Item</button>
+
+<ul id="list"></ul>
+
+<button onclick="download()">Download Menu File</button>
+
+<script>
+let menu = [];
+
+function addItem(){
+  let n = document.getElementById("name").value;
+  let p = document.getElementById("price").value;
+
+  if(n=="" || p==""){
+    alert("Fill both fields");
+    return;
+  }
+
+  menu.push({name:n,price:p});
+  show();
+}
+
+function show(){
+  let list = document.getElementById("list");
+  list.innerHTML="";
+  menu.forEach(i=>{
+    let li=document.createElement("li");
+    li.innerText=i.name+" ₹"+i.price;
+    list.appendChild(li);
+  });
+}
+
+function download(){
+  let data = JSON.stringify(menu);
+  let blob = new Blob([data], {type:"application/json"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "menu.json";
+  a.click();
+}
+</script>
+
+</body>
+</html>
